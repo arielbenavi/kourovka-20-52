@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT for the Palomar package in this folder. Ariel: check every field before you submit.
+version: "v0.4"
+
+project:
+  name: "Kourovka problem 20.52, a partial result: |G| - k(G) = 16 * 2^(3^r - 1) for groups of odd order"
+  description: >-
+    A partial result on problem 20.52 of the Kourovka Notebook (D. MacHale). For a
+    finite group G of odd order, |G| - k(G) is a multiple of 16, where k(G) is the
+    number of conjugacy classes (Burnside). The problem asks whether every multiple
+    16m, m > 0, is attained by a non-abelian group of odd order. This formalization
+    proves that it is attained for m = 2^(3^r - 1), for every natural number r. The
+    group is N : C3, where N = Z[w]/(b) is a quotient of the Eisenstein integers of
+    order 3(2^(3^r) + 1) and a generator of C3 acts by multiplication by w. Nothing
+    is proved for other m.
+  authors:
+    - "Ariel Ben Avi"
+  license: "TO DECIDE (the repository has no license file yet)"
+  responsible_maintainers:
+    - "Ariel Ben Avi"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D60", "20E45"]
+
+sources:
+  - title: >-
+      An infinite family of odd-order groups with |G| - k(G) = 16 * 2^(3^r - 1)
+    type: original-proof
+    relationship: other
+    note: >-
+      Hand proof in NOTES.md (sections 2, 5 and 10) of the repository
+      arielbenavi/kourovka-20-52. A literature check on 2026-12-06 did not find this
+      family stated as a family. The cases r <= 4 (exponents 0, 2, 8, 26, 80) appear
+      one by one in Ferudun, doi:10.5281/zenodo.23685552 (October 2026). The class
+      count used here, 3 k(G) = |N| + 8c, is a special case of a standard formula.
+  - title: "Unsolved Problems in Group Theory. The Kourovka Notebook, No. 21"
+    contributors:
+      - name: "E. I. Khukhro"
+        role: "editor"
+      - name: "V. D. Mazurov"
+        role: "editor"
+      - name: "D. MacHale"
+        role: "problem-proposer"
+    id: "arXiv:1401.0300v51"
+    type: book
+    location: "Problem 20.52"
+    relationship: other
+    note: >-
+      States the problem. The result here is not a solution of the problem.
+    author_endorsement: "not-contacted"
+  - title: "Conjugate deficiency in finite groups"
+    authors:
+      - "S. M. Buckley"
+      - "D. MacHale"
+    id: "Irish Math. Soc. Bulletin 71 (2013), 13-19"
+    type: paper
+    location: "Problem 5"
+    relationship: other
+    note: >-
+      Origin of the question, with one group for each of 2^4, ..., 2^12. The proof
+      here does not use it.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - title: "Kourovka problem 20.52: the odd half (M. Martín Salvador)"
+    url: "https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/kourovka_20_52_class_deficiency"
+    note: >-
+      Lean proof for every odd m and every m in which 2 occurs to an odd power
+      (Palomar entry PALOMAR-2026-11-27-000085). The family here has 2 to the even
+      power 3^r - 1, so the two results do not overlap except at m = 1. Both proofs
+      count commuting pairs with Mathlib's card_comm_eq_card_conjClasses_mul_card.
+
+status:
+  scope: >-
+    One theorem, `Kourovka2052.kourovka_20_52_family`. It covers m = 2^(3^r - 1) for
+    every natural number r and says nothing about other m. The proof is complete: no
+    sorry, no axioms beyond the three standard ones, no native_decide.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Kourovka2052.kourovka_20_52_family"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "human-directed, AI-written"
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code sessions on a Mac with Lean 4.33.1 and the Mathlib revision used by
+        google-deepmind/formal-conjectures. The author chose the problem and the target
+        theorem. Earlier sessions found the construction and a hand proof. One session
+        wrote the Lean proof and checked it with `lake build` and `#print axioms`.
+      cost:
+        wall_time: "one session on 2026-12-06"
+        spend_usd: "not tracked"
+        hardware: "Apple silicon Mac, 14 cores, 36 GB of memory"
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean proof was written by Claude Fable 5.2, an AI model made by Anthropic.
+    The author directed the work and decided what to publish.
+
+fidelity:
+  divergences: >-
+    The theorem is narrower than the problem: the problem asks about every m > 0, the
+    theorem covers only m = 2^(3^r - 1). The statement has the same shape as
+    `Kourovka.«20.52».kourovka_20_52` in google-deepmind/formal-conjectures:
+    "finite, of odd order" is `Finite G` and `Odd (Nat.card G)`; "non-abelian" is that
+    two elements do not commute; k(G) is `Nat.card (ConjClasses G)`; the equation is
+    written with addition, |G| = k(G) + 16 m; the group lives in `Type`.
+
+review:
+  status: "not reviewed"
+  reviewers: []
+  notes: >-
+    No mathematician has reviewed this result. The construction was checked by brute
+    force in Python for r = 0, 1, 2 (groups of order 27, 81, 4617).
+
+alignment:
+  namespace: "Kourovka2052"
+  statements:
+    - source: "Kourovka Notebook No. 21, problem 20.52"
+      lean: "Kourovka2052.kourovka_20_52_family"
+      module: "Challenge"
+      status: "partial: proved for m = 2^(3^r - 1); the problem itself is not solved by this"
+      note: >-
+        See fidelity.divergences.
+
+acknowledgements: "Mathlib, in particular its count of commuting pairs by conjugacy classes and its index formula for sublattices."
