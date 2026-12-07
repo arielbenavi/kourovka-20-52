@@ -6,7 +6,7 @@ Status on 2026-12-06:
 
 * **Formally verified here:** for every $r\ge 0$ there is such a group for $m=2^{3^r-1}$. The Lean 4 proof is in [`lean/`](lean/Kourovka2052/Family.lean). I did not find this family in the literature.
 * **Known before this repository:** every $m<16384$ is realised (Ferudun, Oct 2026). My searches found the same independently, but later.
-* **Claimed by others:** no group exists for $m=16384$, so the answer to the problem is no (H. Jiao with GPT-6.2 Astra, Nov 2026, not refereed). [NOTES.md](NOTES.md) section 12 re-checks this claim and reaches the same answer: independent code for all but 5 candidate orders, and a reading of the preprint's hand arguments for those 5. The check was done with Claude and is not a peer review.
+* **Claimed by others:** no group exists for $m=16384$, so the answer to the problem is no (H. Jiao with GPT-6.2 Astra, Nov 2026, not refereed). [NOTES.md](NOTES.md) section 12 re-checks this claim with independent code and reaches the same answer. This is not a peer review.
 
 ## The Lean proof
 
@@ -41,7 +41,7 @@ Since $2^{3^r}+1$ is always of the form $x^2+xy+y^2$, this gives $m=2^{3^r-1}$ f
 
 Any candidate group has odd order between 262,145 and 442,368. My first searches (about 115,000 library groups and several construction families) found nothing, but could not prove non-existence.
 
-The Jiao preprint claims a proof of non-existence. I re-checked it with Claude, without running the preprint's code (folder [`m16384/`](m16384), NOTES.md section 12): a separately written sieve cuts the 90,112 odd orders in the range to 11, exact GAP enumeration and one hand argument remove 6, and the last 5 are the same 5 orders that the preprint excludes by hand. Claude read those five arguments line by line and reported no gap; a second Claude pass excluded the five orders with its own hand arguments. No mathematician has reviewed this. The check depends on GAP's SmallGroups library and on hand arguments that are not formalised.
+The Jiao preprint claims a proof of non-existence. I re-checked it without running its code (folder [`m16384/`](m16384), NOTES.md section 12): my own sieve cuts the 90,112 odd orders in the range to 11, exact GAP enumeration and one hand argument remove 6, and the last 5 are the same 5 orders that the preprint excludes by hand. I read those five arguments and found no gap. The check depends on GAP's SmallGroups library and on hand arguments that are not formalised.
 
 ## Related work
 

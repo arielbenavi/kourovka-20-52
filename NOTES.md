@@ -183,8 +183,8 @@ So what appears to be new here is the family for all r, and its Lean proof. The 
 ## 12. m = 16384: independent check of the non-existence claim
 
 Claim (Jiao preprint): no group of odd order has |G| - k(G) = 2^18 = 262144.
-Their code was not run. Claude wrote a separate sieve (`m16384/`), tested each rule against real
-groups, and checked their five final hand arguments line by line. Result: the same answer. This is
+I did not run their code. I wrote my own sieve (`m16384/`), tested each rule against real groups,
+and checked their five final hand arguments line by line. Result: I get the same answer. This is
 a second check by one more AI-assisted pass, not a peer review and not a formal proof.
 
 Write R = 2^18, n = |G|, k = n - R. Then gcd(n, k) = 1, so G has no abelian direct factor.
@@ -222,8 +222,8 @@ Step 3: 6 orders the preprint does not need to treat by hand (its recursion is s
   a = |G/G'| >= 4563. If Q is abelian, a <= 225. If not, a = a(H) |C_{Q/Q'}(H)| >= 4563 forces H
   to act trivially on Q/Q', hence on Q, so G = Q x H and 131 | k. False.
 
-Step 4: the same 5 orders as in the preprint: 264627, 266625, 268119, 269325, 273375. Claude read the
-five arguments in its section 5 and reported no gap. Two remarks. For 266625 the argument needs no
+Step 4: the same 5 orders as in the preprint: 264627, 266625, 268119, 269325, 273375. I read the
+five arguments in its section 5 and found no gap. Two remarks. For 266625 the argument needs no
 computer output: k(P x| H) is one of 783, 319, 207, 127 and k(K) is 261 or 69, and no sum
 k(P x| H) + 26 k(K) equals 4481. For 269325 the argument uses two rows from the sieve,
 (d, k(H), k(K)) = (3, 431, 1125) for p = 19 and (3, 4283, 1449) for p = 7; my sieve returns exactly

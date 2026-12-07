@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Kourovka 20.52: the family `m = 2 ^ (3 ^ r - 1)`
@@ -97,18 +101,18 @@ section Count
 
 variable (t)
 
-private def D1 : N →+ N := AddMonoidHom.id N - (show N →+ N from t)
-private def D2 : N →+ N := AddMonoidHom.id N - (show N →+ N from t * t)
-private def S1 : N →+ N := AddMonoidHom.id N + (show N →+ N from t)
+def D1 : N →+ N := AddMonoidHom.id N - (show N →+ N from t)
+def D2 : N →+ N := AddMonoidHom.id N - (show N →+ N from t * t)
+def S1 : N →+ N := AddMonoidHom.id N + (show N →+ N from t)
 
-private theorem D1_apply (x : N) : D1 t x = x - t x := rfl
-private theorem D2_apply (x : N) : D2 t x = x - t (t x) := rfl
-private theorem S1_apply (x : N) : S1 t x = x + t x := rfl
+theorem D1_apply (x : N) : D1 t x = x - t x := rfl
+theorem D2_apply (x : N) : D2 t x = x - t (t x) := rfl
+theorem S1_apply (x : N) : S1 t x = x + t x := rfl
 
-private theorem iff_of_sub_eq {a b c d : N} (h : a - b = c - d) : a = b ↔ c = d := by
+theorem iff_of_sub_eq {a b c d : N} (h : a - b = c - d) : a = b ↔ c = d := by
   rw [← sub_eq_zero, h, sub_eq_zero]
 
-private theorem iff_of_sub_eq' {a b c d : N} (h : a - b = d - c) : a = b ↔ c = d := by
+theorem iff_of_sub_eq' {a b c d : N} (h : a - b = d - c) : a = b ↔ c = d := by
   rw [← sub_eq_zero, h, sub_eq_zero, eq_comm]
 
 theorem card_ker_D1 : Nat.card {x : N // D1 t x = 0} = Nat.card {x : N // t x = x} :=
