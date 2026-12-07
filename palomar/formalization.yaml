@@ -92,8 +92,9 @@ automation:
       models: ["Claude Fable 5.2"]
       framework: "Claude Code"
       tool_setup: >-
-        Claude Code sessions on a Mac with Lean 4.33.1 and the Mathlib revision used by
-        google-deepmind/formal-conjectures. The author chose the problem and the target
+        Claude Code sessions on a Mac. Written on Lean 4.33.1 (the toolchain of
+        google-deepmind/formal-conjectures), then moved unchanged to Lean 4.36.0 with Mathlib
+        v4.36.0. The author chose the problem and the target
         theorem. Earlier sessions found the construction and a hand proof. One session
         wrote the Lean proof and checked it with `lake build` and `#print axioms`.
       cost:

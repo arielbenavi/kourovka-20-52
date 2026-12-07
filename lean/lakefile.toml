@@ -6,11 +6,11 @@ pp.unicode.fun = true
 autoImplicit = false
 relaxedAutoImplicit = false
 
-# Same Mathlib as google-deepmind/formal-conjectures (Lean v4.33.1).
+# Lean v4.36.0 with the matching Mathlib release (the Palomar registry needs v4.35 or newer).
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.33.1"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Kourovka2052"

@@ -138,8 +138,8 @@ Data: `fib_table.txt`, `fib_table_q5.txt`, `fib_table_q7.txt` (GAP, `fib_chunk.g
 
 This is the statement of Problem 20.52 in google-deepmind/formal-conjectures, restricted to
 m = 2^(3^r - 1). Axioms used: `propext`, `Classical.choice`, `Quot.sound` only (checked by
-`#guard_msgs` in `lean/Kourovka2052.lean`). Build: `cd lean && lake build` (Lean v4.33.1, the
-Mathlib revision of formal-conjectures). `palomar/` holds the same proof in the layout that the
+`#guard_msgs` in `lean/Kourovka2052.lean`). Build: `cd lean && lake build` (Lean v4.36.0 with Mathlib
+v4.36.0; the proof also builds unchanged on v4.33.1, the formal-conjectures toolchain). `palomar/` holds the same proof in the layout that the
 Palomar registry asks for (`Challenge.lean`, `Solution.lean`, `comparator.json`, and a draft
 `formalization.yaml`).
 

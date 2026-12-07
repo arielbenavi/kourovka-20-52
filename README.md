@@ -16,7 +16,7 @@ theorem kourovka_20_52_family (r : ℕ) :
       Odd (Nat.card G) ∧ Nat.card G = Nat.card (ConjClasses G) + 16 * 2 ^ (3 ^ r - 1)
 ```
 
-This is the formal-conjectures statement of 20.52 for $m=2^{3^r-1}$. The proof uses no `sorry` and only the axioms `propext`, `Classical.choice`, `Quot.sound`. To check it: `cd lean && lake build` (Lean v4.33.1 with Mathlib).
+This is the formal-conjectures statement of 20.52 for $m=2^{3^r-1}$. The proof uses no `sorry` and only the axioms `propext`, `Classical.choice`, `Quot.sound`. To check it: `cd lean && lake build` (Lean v4.36.0 with Mathlib).
 
 The group is $G=N\rtimes C_3$ with $N=\mathbb{Z}[\omega]/(\beta)$, $|N|=3(2^{3^r}+1)$, and $C_3$ acting by multiplication by $\omega$. It has order $9(2^{3^r}+1)$ and $2^{3^r}+9$ conjugacy classes.
 
