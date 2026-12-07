@@ -54,7 +54,7 @@ product of two non-abelian groups, which lands in an order the library does not 
 Checked twice: `verify_1024.g` (GAP) and an independent brute-force class count in Python.
 My earlier guess that m = 1024 might be a counterexample was wrong.
 
-## 5. Infinitely many powers of two (proved)
+## 5. Infinitely many powers of two with even exponent (proved)
 
 Claim: m = 2^(3^r - 1) is realised for every r >= 0. So is every odd multiple of it.
 
@@ -79,7 +79,7 @@ prime powers, or products of those. Asking for |G| - k(G) = 2^s then becomes one
 
 A full positive answer needs a family with a free parameter that is not a norm condition.
 A negative answer needs one m with no group at all, which means classifying all odd-order groups
-in a range such as 262,145..442,368. I can do neither here. The problem stays open.
+in a range such as 262,145..442,368. I can do neither here. The problem stays open. (Written before section 12; see there.)
 
 ## 7. Where it stands
 
@@ -102,7 +102,8 @@ in a range such as 262,145..442,368. I can do neither here. The problem stays op
     (orders 1161, 4221, 4617, 16605). No group for m = 16384.
   - direct products again, with all fibre products of order <= 21,065 added to the pool
     (`products_multi.py`, 7,215 pairs): no group.
-- The problem asks for every m, so it stays open. Finite searches cannot close it.
+- The problem asks for every m, so it stays open. Finite searches cannot close it. (Written before
+  section 12, which reports a claimed negative answer.)
 
 ## 8. More files
 
@@ -173,17 +174,17 @@ Then |G| = 9 (2^(3^r) + 1) and k(G) = 2^(3^r) + 9, so |G| - k(G) = 8 * 2^(3^r).
   claims that no group exists for m = 16384, so the answer to 20.52 is no. See section 12.
 - The formula of section 2 is a special case of the standard class count over a normal subgroup
   of prime index (equation (3) of the Jiao preprint).
-- Not found anywhere: the infinite family m = 2^(3^r - 1) as a family. The exponent 3^r - 1 is even,
+- Not found in a one-day search: the infinite family m = 2^(3^r - 1) as a family. The exponent 3^r - 1 is even,
   so it is not covered by the Notebook comment or by the Lean proof of Martín Salvador (which
   covers 2 to an odd power). Ferudun covers r <= 4 one by one.
 
-So what is new here is the family for all r, and its Lean proof. The rest was known.
+So what appears to be new here is the family for all r, and its Lean proof. The rest was known.
 
 ## 12. m = 16384: independent check of the non-existence claim
 
 Claim (Jiao preprint): no group of odd order has |G| - k(G) = 2^18 = 262144.
-I did not run their code. I wrote my own sieve (`m16384/`), tested each rule against real groups,
-and checked their five final hand arguments line by line. Result: I get the same answer. This is
+Their code was not run. Claude wrote a separate sieve (`m16384/`), tested each rule against real
+groups, and checked their five final hand arguments line by line. Result: the same answer. This is
 a second check by one more AI-assisted pass, not a peer review and not a formal proof.
 
 Write R = 2^18, n = |G|, k = n - R. Then gcd(n, k) = 1, so G has no abelian direct factor.
@@ -221,8 +222,8 @@ Step 3: 6 orders the preprint does not need to treat by hand (its recursion is s
   a = |G/G'| >= 4563. If Q is abelian, a <= 225. If not, a = a(H) |C_{Q/Q'}(H)| >= 4563 forces H
   to act trivially on Q/Q', hence on Q, so G = Q x H and 131 | k. False.
 
-Step 4: the same 5 orders as in the preprint: 264627, 266625, 268119, 269325, 273375. I read the
-five arguments in its section 5 and found no gap. Two remarks. For 266625 the argument needs no
+Step 4: the same 5 orders as in the preprint: 264627, 266625, 268119, 269325, 273375. Claude read the
+five arguments in its section 5 and reported no gap. Two remarks. For 266625 the argument needs no
 computer output: k(P x| H) is one of 783, 319, 207, 127 and k(K) is 261 or 69, and no sum
 k(P x| H) + 26 k(K) equals 4481. For 269325 the argument uses two rows from the sieve,
 (d, k(H), k(K)) = (3, 431, 1125) for p = 19 and (3, 4283, 1449) for p = 7; my sieve returns exactly
@@ -238,4 +239,5 @@ orders of `scan7.g`; the Feit-Thompson theorem; standard character theory (Cliff
 coprime action); and my reading of the hand arguments. None of it is formalised.
 
 If the claim holds, Problem 20.52 has the answer no, with m = 16384 the first failure. The family
-of section 10 is not affected: it shows that infinitely many powers of two are realised.
+of section 10 is not affected: it shows that infinitely many powers of two with even exponent are realised (odd exponents
+were already known, section 11).

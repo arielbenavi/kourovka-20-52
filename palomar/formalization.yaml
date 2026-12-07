@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# DRAFT for the Palomar package in this folder. Ariel: check every field before you submit.
+# Draft of the Palomar package in this folder. Not submitted yet.
 version: "v0.4"
 
 project:
