@@ -63,13 +63,13 @@ sources:
     author_endorsement: "not-contacted"
 
 related_formalizations:
-  - title: "Kourovka problem 20.52: the odd half (M. Martín Salvador)"
-    url: "https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/kourovka_20_52_class_deficiency"
+  - id: "https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/kourovka_20_52_class_deficiency"
+    relationship: "independent"
     note: >-
-      Lean proof for every odd m and every m in which 2 occurs to an odd power
-      (Palomar entry PALOMAR-2026-11-27-000085). The family here has 2 to the even
-      power 3^r - 1, so the two results do not overlap except at m = 1. Both proofs
-      count commuting pairs with Mathlib's card_comm_eq_card_conjClasses_mul_card.
+      Kourovka problem 20.52, the odd half (M. Martín Salvador): a Lean proof for every
+      odd m and every m in which 2 occurs to an odd power (Palomar entry
+      PALOMAR-2026-11-27-000085). The family here has 2 to the even power 3^r - 1, so
+      the two results do not overlap except at m = 1.
 
 status:
   scope: >-
@@ -88,7 +88,7 @@ status:
 
 automation:
   methods:
-    - method: "human-directed, AI-written"
+    - method: "agent"
       models: ["Claude Fable 5.2"]
       framework: "Claude Code"
       tool_setup: >-
